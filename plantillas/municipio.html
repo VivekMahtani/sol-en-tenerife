@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% import "base.html" as b with context %}
+{% set h0 = f.horas[0] %}
+{% block titulo %}{{ t.m_titulo.format(z=f.nombre) }}{% endblock %}
+{% block desc %}{{ t.m_desc.format(z=f.nombre) }}{% endblock %}
+{% block fondo %}{{ f.horas[0].fondo }}{% endblock %}
+{% block jsonld %}{% if url %}<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":web,"item":url+"/"+t.prefijo},{"@type":"ListItem","position":2,"name":f.nombre}]}|tojson }}</script>{% endif %}{% endblock %}
+{% block cuerpo %}
+<section class="cabeza">
+ <h1>{{ f.nombre }}</h1>
+ <p class="grados" id="grados">{{ h0.temp }}°</p>
+ <p class="estado" id="estado">{{ t.cielo[h0.estado] }}</p>
+ <p>↑ {{ f.hoy.max }}° ↓ {{ f.hoy.min }}° · {{ cuando }}</p>
+ <p class="peq" id="previsto" data-f="{{ t.previsto }}">{{ t.previsto.format(h=h0.hora) }}</p>
+</section>
+<section class="carta">
+ <h2>{{ cuando }}: {{ t.plan[f.r.plan] }}</h2>
+ <p class="linea">{{ t.cifras.format(s=num(f.r.sol), l=f.r.luz, t=f.r.max, v=f.r.viento) }}. {% if f.id == mejor.id %}{{ t.es_mejor }}.{% else %}<a href="{{ b.ir(t.prefijo + mejor.id + '/') }}">{{ t.ver_mejor.format(z=mejor.nombre) }}</a>{% endif %}</p>
+ <ol class="horas" id="horas" tabindex="0" aria-label="{{ t.horas }}">
+ {% for h in f.horas %}<li data-t="{{ h.iso }}" data-e="{{ t.cielo[h.estado] }}" data-f="{{ h.fondo }}"><span>{{ t.ahora if loop.first else t.hora_f.format(h.hora) }}</span>{{ b.ico(h.icono) }}<b>{{ h.temp }}°</b><small>{{ h.viento if h.viento is not none else '–' }} km/h</small></li>
+ {% endfor %}</ol>
+</section>
+<div class="rejilla">
+<section class="carta semana">
+ <h2>{{ t.semana }}</h2>
+ <ol>{% for d in f.dias %}<li><b>{{ t.hoy if d.f == ahora.date() else t.corto[d.f.weekday()]|capitalize }}</b><span class="cielo">{{ b.ico(d.icono) }}{% if d.prob and d.prob >= 20 %}<small>{{ d.prob }} %</small>{% endif %}</span><span class="min">{{ d.min }}°</span><span class="via" title="{{ t.cielo[d.estado] }}"><i style="left:{{ d.izq }}%;width:{{ d.ancho }}%;background:linear-gradient(90deg,{{ escala(d.min) }},{{ escala(d.max) }})"></i></span><span>{{ d.max }}°</span></li>
+ {% endfor %}</ol>
+</section>
+<section class="carta mod"><h2>{{ t.sol }}</h2><p class="cifra">{{ num(f.r.sol) }} h</p><p>{{ t.sol_de.format(l=f.r.luz) }}</p><p class="nota">{{ t.sol_nota }}</p></section>
+<section class="carta mod"><h2>{{ t.viento }}</h2><p class="cifra">{{ f.r.viento }} <small>km/h</small></p><p class="nota">{{ t.viento_nota.format(v=f.r.viento_max) }}</p></section>
+<section class="carta mod"><h2>{{ t.lluvia }}</h2><p class="cifra">{{ f.r.prob }} %</p><p class="nota">{{ t.lluvia_nota }}</p></section>
+<section class="carta mod"><h2>{{ t.alba }}</h2><p class="cifra">{{ alba.strftime('%H:%M') }}</p><svg class="arco" viewBox="0 0 160 46" aria-hidden="true"><path d="M4 44C40 44 46 6 80 6s40 38 76 38" fill="none" stroke="#fff9" stroke-width="3"/><path d="M0 34h160" stroke="#fff6"/><circle cx="80" cy="6" r="5" fill="#ffd23f"/></svg><p class="nota">{{ t.ocaso }}: {{ ocaso.strftime('%H:%M') }}</p></section>
+{% if f.r.mar.olas %}<section class="carta mod"><h2>{{ t.mar }}</h2><p class="cifra media">{{ t.olas[f.r.mar.olas] }}</p>{% if f.r.mar.agua %}<p class="nota">{{ t.mar_nota.format(a=f.r.mar.agua, p=f.playa[1]) }}</p>{% endif %}</section>{% endif %}
+{% if f.r.mar.uv is not none %}{% set u = f.r.mar.uv %}<section class="carta mod"><h2>{{ t.uv }}</h2><p class="cifra">{{ u }}</p><p>{{ t.uv_n[0 if u < 3 else 1 if u < 6 else 2 if u < 8 else 3 if u < 11 else 4] }}</p><span class="uv"><i style="left:{{ [u / 11 * 100, 97]|min }}%"></i></span></section>{% endif %}
+<section class="carta sobre"><h2>{{ t.sobre.format(z=f.nombre) }}</h2><p>{{ f.texto[i] }}</p></section>
+</div>
+<section>
+ <h2>{{ t.cerca }}</h2>
+ <ul class="lugares">
+ {% for g in (fichas.values()|list|sort(attribute="id")) if g.id in f.cerca %}<li><a class="{{ g.tono }}" href="{{ b.ir(t.prefijo + g.id + '/') }}"><b>{{ g.nombre }}</b><strong>{{ g.r.max }}°</strong><span>{{ t.plan[g.r.plan] }}</span><span class="der">{{ t.sol_h.format(num(g.r.sol)) }} · {{ g.r.viento }} km/h</span></a></li>{% endfor %}
+ </ul>
+</section>
+{% endblock %}
+{% block guion %}<script>{/* Avanza a la hora actual aunque la página se generara antes. */const l=[...document.querySelectorAll('#horas li')],n=l.findIndex(e=>new Date(e.dataset.t).getTime()+36e5>Date.now());if(n>0){const e=l[n];l.slice(0,n).forEach(x=>x.remove());const g=e.querySelector('span'),h=parseInt(e.dataset.t.slice(11,13));g.textContent=l[0].querySelector('span').textContent;document.getElementById('grados').textContent=e.querySelector('b').textContent;document.getElementById('estado').textContent=e.dataset.e;document.body.className=e.dataset.f;const p=document.getElementById('previsto');p.textContent=p.dataset.f.replace('{h}',h)}}</script>{% endblock %}

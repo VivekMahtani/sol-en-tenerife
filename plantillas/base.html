@@ -1,0 +1,53 @@
+{% macro ir(r) %}{{ raiz }}{{ r }}{{ indice }}{% endmacro %}
+{% macro ico(n) %}<svg class="ico" aria-hidden="true"><use href="#{{ n }}"/></svg>{% endmacro %}
+<!DOCTYPE html>
+<html lang="{{ i }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{% block titulo %}{% endblock %}</title>
+<meta name="description" content="{% block desc %}{% endblock %}">
+{% if url and en_google %}
+<link rel="canonical" href="{{ url }}/{{ ruta }}">
+{% for j, r in completas.items() %}<link rel="alternate" hreflang="{{ j }}" href="{{ url }}/{{ r }}">
+{% endfor %}<link rel="alternate" hreflang="x-default" href="{{ url }}/{{ completas.en }}">
+<meta property="og:url" content="{{ url }}/{{ ruta }}">
+{% else %}
+<meta name="robots" content="noindex">
+{% endif %}
+<meta property="og:title" content="{{ self.titulo() }}">
+<meta property="og:description" content="{{ self.desc() }}">
+<meta property="og:site_name" content="{{ web }}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231559a6'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23ffd23f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="{{ raiz }}estatico/estilo.css">
+{% block jsonld %}{% endblock %}
+</head>
+<body class="{% block fondo %}f-sol{% endblock %}">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<path id="n" d="M9 25a6 6 0 0 1-.6-12A8.500 8.500 0 0 1 24.600 14.200 5.500 5.500 0 0 1 24 25Z"/>
+<symbol id="sol" viewBox="0 0 32 32"><circle cx="16" cy="16" r="6.500" fill="#ffd23f"/><path d="M16 3v3.500M16 25.500V29M3 16h3.500M25.500 16H29M6.800 6.800l2.500 2.500M22.700 22.700l2.500 2.500M25.200 6.800l-2.500 2.500M9.300 22.700l-2.500 2.500" stroke="#ffd23f" stroke-width="2.400" stroke-linecap="round"/></symbol>
+<symbol id="luna" viewBox="0 0 32 32"><path d="M25 19.500A10.500 10.500 0 0 1 12.500 7 10.500 10.500 0 1 0 25 19.500Z" fill="#f4f1d8"/></symbol>
+<symbol id="nube" viewBox="0 0 32 32"><use href="#n" fill="#fff"/></symbol>
+<symbol id="solnube" viewBox="0 0 32 32"><circle cx="21" cy="11" r="6" fill="#ffd23f"/><use href="#n" transform="translate(0 4) scale(.9)" fill="#fff"/></symbol>
+<symbol id="lunanube" viewBox="0 0 32 32"><path d="M28 13A7.500 7.500 0 0 1 19 4a7.500 7.500 0 1 0 9 9Z" fill="#f4f1d8"/><use href="#n" transform="translate(0 5) scale(.86)" fill="#fff"/></symbol>
+<symbol id="lluvia" viewBox="0 0 32 32"><use href="#n" transform="translate(0 -4)" fill="#fff"/><path d="M11 24l-1.500 4M17 24l-1.500 4M23 24l-1.500 4" stroke="#7fd0ff" stroke-width="2.400" stroke-linecap="round"/></symbol>
+<symbol id="tormenta" viewBox="0 0 32 32"><use href="#n" transform="translate(0 -4)" fill="#fff"/><path d="M17 18l-4 6h4l-2 6 6-8h-4l2-4Z" fill="#ffd23f"/></symbol>
+<symbol id="nieve" viewBox="0 0 32 32"><use href="#n" transform="translate(0 -4)" fill="#fff"/><g fill="#fff"><circle cx="10" cy="26" r="1.700"/><circle cx="16" cy="28" r="1.700"/><circle cx="22" cy="26" r="1.700"/></g></symbol>
+<symbol id="niebla" viewBox="0 0 32 32"><path d="M6 10h15M4 16h24M8 22h18" stroke="#fff" stroke-width="2.800" stroke-linecap="round"/></symbol>
+</defs></svg>
+<header><nav class="barra">
+ <a class="marca" href="{{ ir(t.prefijo) }}">{{ web }}</a>
+ <span class="menu"><a href="{{ ir(t.prefijo) }}">{{ t.nav[0] }}</a><a href="{{ ir(t.prefijo + t.r_comp + '/') }}">{{ t.nav[1] }}</a></span>
+ <span class="idiomas">{% for j, x in idiomas.items() %}<a href="{{ ir(completas[j]) }}" lang="{{ j }}" hreflang="{{ j }}"{% if j == i %} aria-current="true"{% endif %} title="{{ x.lang }}">{{ j|upper }}</a>{% endfor %}</span>
+</nav></header>
+<main>
+{% block cuerpo %}{% endblock %}
+</main>
+<footer>
+ <p id="act" data-iso="{{ iso }}" data-vieja="{{ t.vieja }}">{{ t.act.format(f=elaborado.strftime('%d/%m/%Y'), h=elaborado.strftime('%H:%M')) }}</p>
+ <p>{{ t.pie }} <a href="{{ ir(t.prefijo + t.r_datos + '/') }}">{{ t.d_titulo }}</a></p>
+</footer>
+<script>{const a=document.getElementById('act');if(Date.now()-new Date(a.dataset.iso)>216e5){const p=document.createElement('p');p.className='vieja';p.textContent=a.dataset.vieja;document.querySelector('main').prepend(p)}}</script>
+{% block guion %}{% endblock %}
+</body>
+</html>

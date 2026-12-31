@@ -1,0 +1,48 @@
+@font-face{font-family:Figtree;src:url(figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+/* En iPhone, iPad y Mac usa la letra del sistema; en el resto, Figtree. */
+html{background:#1559a6}
+body{margin:0;min-height:100vh;color:#fff;font:17px/1.45 -apple-system,BlinkMacSystemFont,Figtree,"Segoe UI",sans-serif;overflow-x:clip}
+.f-sol{background:linear-gradient(#1559a6,#3a80c2)}.f-claros{background:linear-gradient(#2b5f94,#5485ae)}.f-nubes{background:linear-gradient(#45586a,#697d8e)}
+.f-lluvia{background:linear-gradient(#2f4152,#566b7d)}.f-noche{background:linear-gradient(#0b1238,#2d3c74)}.f-nochenubes{background:linear-gradient(#171f30,#3d4a61)}
+body{background-attachment:fixed!important}
+a{color:inherit}a:focus-visible,input:focus-visible,ol:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+header,main,footer{max-width:1080px;margin:auto;padding-inline:max(16px,3vw,env(safe-area-inset-left))}
+.barra{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;padding-block:6px}.barra a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}.barra a:hover{text-decoration:underline}
+.marca{font-weight:700;flex:1}.menu,.idiomas{display:flex;gap:16px}.idiomas [aria-current]{font-weight:700;color:#ffd23f}
+h1,h2,p,ol,ul,figure{margin:0;padding:0}ol,ul{list-style:none}
+h2{font-size:22px;font-weight:600;line-height:1.2}
+main{display:grid;gap:14px}main>section:not(.carta):not(.cabeza):not(.lema){margin-top:22px;display:grid;gap:10px}
+.carta{background:rgba(8,30,64,.26);border:1px solid #ffffff24;border-radius:20px;padding:14px 16px;-webkit-backdrop-filter:blur(24px) saturate(1.3);backdrop-filter:blur(24px) saturate(1.3)}
+.f-nubes .carta,.f-lluvia .carta{background:rgba(12,24,38,.28)}
+.carta h2,figcaption{font-size:15px;font-weight:600;color:#ffffffd9}
+.cabeza{text-align:center;padding:26px 0 22px}.cabeza h1{font-size:clamp(30px,5vw,38px);font-weight:400;line-height:1.1;text-wrap:balance}
+.grados{font-size:clamp(92px,18vw,118px);font-weight:200;line-height:1.05;padding-left:.28em;font-variant-numeric:tabular-nums}.estado{font-size:21px;font-weight:600}.peq,.nota{font-size:15px;color:#ffffffe0}
+.linea{padding:6px 0 12px;border-bottom:1px solid #ffffff33}
+.horas{display:flex;gap:4px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:thin;scrollbar-color:#ffffff66 transparent}
+.horas li{flex:0 0 66px;display:grid;justify-items:center;gap:7px}.horas span{font-size:15px;font-weight:600;white-space:nowrap}.horas b{font-size:20px;font-weight:600}.horas small{font-size:13px}
+.ico{width:32px;height:32px;display:block}
+.rejilla{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.semana{grid-column:span 2;grid-row:span 3;display:flex;flex-direction:column}.sobre{grid-column:span 2}.sobre p{padding-top:6px}
+.semana li{display:grid;grid-template-columns:48px 78px 32px 1fr 32px;gap:8px;align-items:center;min-height:47px;border-top:1px solid #ffffff2e;font-variant-numeric:tabular-nums}.semana ol{padding-top:8px;flex:1;display:grid}
+.semana b{font-weight:600;white-space:nowrap}.cielo{display:flex;align-items:center;gap:4px}.cielo small{font-size:13px;font-weight:600;color:#a5dcff;white-space:nowrap}.min{color:#ffffffc4}
+.via{height:6px;border-radius:9px;background:#0004;position:relative;overflow:hidden}.via i{position:absolute;top:0;bottom:0;border-radius:9px}
+.mod{min-height:158px;display:flex;flex-direction:column}.mod .nota{margin-top:auto}.cifra{font-size:34px;font-weight:400;line-height:1.25}.cifra small{font-size:18px}.media{font-size:23px;padding-top:6px}
+.arco{width:100%;margin:4px 0}.uv{display:block;margin-top:auto;height:6px;border-radius:9px;position:relative;background:linear-gradient(90deg,#4cd964,#ffd23f 35%,#ff9500 60%,#ff3b30 80%,#af52de)}.uv i{position:absolute;top:-2px;width:10px;height:10px;margin-left:-3px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #0006}
+.dos{display:grid;grid-template-columns:5fr 6fr;gap:14px 34px;align-items:center;padding-top:10px}
+.lema h1{font-size:clamp(33px,5vw,50px);font-weight:700;line-height:1.06;text-wrap:balance;letter-spacing:-.01em}.dia{font-size:21px;padding:8px 0 20px}
+.ganador{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;text-decoration:none;background:#fff;color:#123c6e;border-radius:20px;padding:16px 18px}
+.ganador b{font-size:30px;line-height:1.15;grid-column:1}.ganador .ico{width:58px;height:58px;grid-column:2;grid-row:1/4;filter:drop-shadow(0 1px 1px #0006)}.ganador:hover b{text-decoration:underline}
+.isla{fill:#ffffff30}figure svg{width:100%;display:block}figure text{font-size:21px;font-weight:600;fill:#fff;pointer-events:none}figcaption{display:flex;justify-content:space-between}.leyenda{display:flex;align-items:center;gap:7px}.leyenda i{width:70px;height:8px;border-radius:9px;background:linear-gradient(90deg,#8fa3b5,#ffd23f)}figure circle{stroke:#0c2c50;stroke-width:1.500}figure a:hover circle{stroke:#fff;stroke-width:3}
+.titular{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}.titular h2{font-size:26px}
+input{font:inherit;color:#fff;background:#0003;border:1px solid #ffffff80;border-radius:12px;padding:10px 14px;width:min(100%,280px)}input::placeholder{color:#ffffffd0}
+.lugares{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.una{grid-template-columns:1fr;align-content:start}
+.lugares a{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;text-decoration:none;border-radius:20px;padding:14px 18px;border:1px solid #ffffff3d;height:100%}
+.lugares b{font-size:21px;line-height:1.2}.lugares strong{justify-self:end;font-size:38px;font-weight:300;line-height:1}.lugares span{font-size:15px}.der{text-align:right;white-space:nowrap}.lugares a:hover b{text-decoration:underline}
+.duelo{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grande{font-size:clamp(40px,9vw,64px);font-weight:300}
+.texto p{max-width:70ch;padding-block:7px}
+.vieja{background:#8c2f12;border-radius:14px;padding:12px 16px}
+footer{font-size:15px;padding-block:34px 40px}
+@media(max-width:860px){.rejilla{grid-template-columns:1fr 1fr}.sobre,.semana{grid-column:1/-1}.semana{grid-row:auto}}
+@media(max-width:680px){.dos{grid-template-columns:minmax(0,1fr)}.lugares{grid-template-columns:minmax(0,1fr)}.menu{order:3;width:100%}.una b{font-size:17px}.una a{padding:12px}.una strong{font-size:28px}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.carta{background:rgba(8,30,64,.4)}}
