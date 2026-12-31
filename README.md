@@ -23,7 +23,7 @@ Para actualizar la previsión, abre Terminal en esta carpeta:
 - `generar.py`: crea las páginas en `sitio/`.
 - `plantillas/` y `estatico/`: diseño.
 - `config.json`: nombre y dominio. Sin dominio, la web pide a Google que no la indexe. `en_google` es la lista de municipios que se muestran a Google; el resto se puede visitar, pero no aparece en buscadores.
-- `.github/workflows/publicar.yml`: comprueba en GitHub que la web se genera con datos nuevos de AEMET. Todavía no publica nada.
+- `.github/workflows/publicar.yml`: actualiza y publica la web cada hora con GitHub Pages.
 
 ## Datos
 
