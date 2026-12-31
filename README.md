@@ -35,7 +35,7 @@ La predicción por municipios y por playas sale de los ficheros XML públicos de
 - Las horas de sol son una estimación propia a partir del cielo previsto por AEMET. No son un dato oficial.
 - La predicción es para el municipio y puede variar entre el casco y la costa.
 - No incluye calima ni la cumbre del Teide.
-- Descarga por comprobar: la previsión guardada se leyó con un navegador. Falta ejecutar `python generar.py` con conexión y ver si AEMET responde también a los servidores de GitHub. Si los bloquea, la alternativa es el token gratuito de AEMET OpenData.
+- La descarga desde GitHub funciona (comprobada el 31/12/2026). Si algún día AEMET bloquea esos servidores, la alternativa es el token gratuito de AEMET OpenData.
 - GitHub detiene las tareas programadas de un repositorio público tras 60 días sin cambios. Hay que hacer algún cambio antes o reactivar la tarea.
 
 La costa del mapa procede de Natural Earth (dominio público). Las letras Figtree tienen licencia SIL OFL.
