@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% import "base.html" as b with context %}
+{% block titulo %}Producción fotovoltaica por horas en Tenerife, hoy y mañana{% endblock %}
+{% block desc %}Calcula cuántos kWh darán tus placas solares hoy y mañana, hora a hora, en los 31 municipios de Tenerife. Con tu potencia y tu ratio DC/AC.{% endblock %}
+{% block cuerpo %}
+<section class="cabeza fv">
+ <h1>¿Cuánto darán mis placas?</h1>
+ <p class="grados" id="total">–</p>
+ <p class="estado" id="cuando">&nbsp;</p>
+ <p class="peq" id="frente">&nbsp;</p>
+</section>
+<form class="carta campos" id="campos">
+ <h2>Tu instalación</h2>
+ <label>Municipio<select name="m">{% for x in solar_municipios %}<option value="{{ x.id }}"{% if x.id == solar_inicial %} selected{% endif %}>{{ x.nombre }}</option>{% endfor %}</select></label>
+ <label>Potencia placas (kWp)<input name="kwp" type="number" inputmode="decimal" min="0.1" max="10000" step="any" value="5" required></label>
+ <label>Ratio DC/AC<input name="ratio" type="number" inputmode="decimal" min="0.5" max="3" step="any" value="1.2" required></label>
+ <label>Inclinación<select name="i">{% for x in inclinaciones %}<option value="{{ x }}"{% if x == 20 %} selected{% endif %}>{{ "Plana (0°)" if x == 0 else "Vertical (90°)" if x == 90 else x ~ "°" }}</option>{% endfor %}</select></label>
+ <label>Orientación<select name="o">{% for x, n in ((180, "Sur"), (135, "Sureste"), (225, "Suroeste"), (90, "Este"), (270, "Oeste"), (45, "Noreste"), (315, "Noroeste"), (0, "Norte")) %}<option value="{{ x }}">{{ n }}</option>{% endfor %}</select></label>
+ <p class="nota" id="inversor" aria-live="polite"></p>
+</form>
+<section class="carta">
+ <div class="titular"><h2 id="titulo-grafica">Energía por horas</h2><div class="dias" role="group" aria-label="Día" id="dias"></div></div>
+ <div class="barras" id="barras" role="group" aria-labelledby="titulo-grafica"></div>
+ <p class="nota" id="detalle" aria-live="polite"></p>
+ <details><summary>Ver la tabla</summary><table><thead><tr><th scope="col">Hora</th><th scope="col">Cielo</th><th scope="col">Energía</th></tr></thead><tbody id="tabla"></tbody></table></details>
+</section>
+<div class="rejilla">
+<section class="carta mod"><h2>Mejores horas</h2><p class="cifra media" id="mejores">–</p><p class="nota">Buen momento para lavadora, termo o coche</p></section>
+<section class="carta mod"><h2>Hora punta</h2><p class="cifra" id="punta">–</p><p class="nota" id="punta-nota"></p></section>
+<section class="carta mod"><h2>Con cielo despejado</h2><p class="cifra" id="despejado">–</p><p class="nota">Lo que darían en las mismas horas sin nubes</p></section>
+<section class="carta mod"><h2>Recorte del inversor</h2><p class="cifra" id="recorte">–</p><p class="nota">Energía que se pierde porque las placas superan al inversor</p></section>
+</div>
+<section class="carta texto">
+ <h2>Cómo lo calculamos</h2>
+ <p>AEMET prevé el cielo, la temperatura y el viento de cada hora, pero no la radiación. La estimamos con la librería <a href="https://pvlib-python.readthedocs.io/">pvlib</a>: parte de la radiación con cielo despejado y la reduce según las nubes previstas. Después calcula lo que llega a tus placas y el calor que alcanzan.</p>
+ <p>El resultado es energía en alterna, la que puedes usar en casa. Descuenta un {{ perdidas }}&nbsp;% por suciedad, cableado y otras pérdidas, y aplica un inversor con un rendimiento nominal del 96&nbsp;%.</p>
+ <p>El ratio DC/AC es la potencia de las placas dividida entre la del inversor. Con 6 kWp de placas y un inversor de 5 kW, es 1,2.</p>
+ <p>Es una estimación. Acierta más con cielo despejado que con nubes, y no tiene en cuenta las sombras de tu tejado ni de las montañas. La predicción corresponde al núcleo principal del municipio.</p>
+ <p>Tu configuración se guarda solo en este dispositivo.</p>
+</section>
+<noscript><p class="vieja">Esta calculadora necesita JavaScript.</p></noscript>
+{% endblock %}
+{% block guion %}<script>const INICIAL={{ solar_datos|tojson }},ID_INICIAL={{ solar_inicial|tojson }};</script>
+<script src="{{ raiz }}estatico/fotovoltaica.js"></script>{% endblock %}

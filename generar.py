@@ -13,6 +13,7 @@ from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 import aemet
+import solar
 from municipios import MUNICIPIOS, TAMBIEN
 from textos import IDIOMAS
 
@@ -118,22 +119,32 @@ def main():
     paginas = [("portada.html", {i: "" for i in IDIOMAS}, None),
                ("comparar.html", {i: t["r_comp"] + "/" for i, t in IDIOMAS.items()}, None),
                ("datos.html", {i: t["r_datos"] + "/" for i, t in IDIOMAS.items()}, None)]
+    paginas += [("fotovoltaica.html", {"es": "produccion-solar/"}, None)]
     paginas += [("municipio.html", {i: m["id"] + "/" for i in IDIOMAS}, info["fichas"][m["id"]]) for m in MUNICIPIOS]
     desconocidos = set(CONFIG["en_google"]) - {m["id"] for m in MUNICIPIOS}
     if desconocidos:
         sys.exit(f"config.json: en_google tiene municipios que no existen: {', '.join(sorted(desconocidos))}")
     direcciones = []
+    # La página de placas solares carga un archivo por municipio, para no descargar los 31 de golpe.
+    produccion = {m["id"]: solar.prevision(m, datos["municipios"][m["id"]], info["ahora"]) for m in MUNICIPIOS}
+    (SITIO / "produccion-solar").mkdir(parents=True, exist_ok=True)
+    for id, dias in produccion.items():
+        (SITIO / "produccion-solar" / f"{id}.json").write_text(json.dumps(dias, separators=(",", ":")), encoding="utf-8")
+    solares = {"solar_municipios": sorted(MUNICIPIOS, key=lambda m: m["nombre"]), "solar_inicial": "santa-cruz-de-tenerife", "solar_datos": produccion["santa-cruz-de-tenerife"],
+               "inclinaciones": solar.INCLINACIONES, "perdidas": round(solar.PERDIDAS * 100)}
     for plantilla, rutas, ficha in paginas:
-        en_google = ficha["id"] in CONFIG["en_google"] if ficha else plantilla != "datos.html"
+        en_google = ficha["id"] in CONFIG["en_google"] if ficha else plantilla in ("portada.html", "comparar.html") or plantilla == "fotovoltaica.html" and CONFIG["fotovoltaica_en_google"]
         completas = {i: IDIOMAS[i]["prefijo"] + r for i, r in rutas.items()}
-        for i, t in IDIOMAS.items():
+        for i in rutas:
+            t = IDIOMAS[i]
+
             def num(v, dec=1, i=i):
                 s = f"{v:.{dec}f}"
                 return s if i == "en" else s.replace(".", ",")
 
             raiz = "../" * completas[i].count("/") or "./"
             html = env.get_template(plantilla).render(
-                **info, t=t, i=i, idiomas=IDIOMAS, completas=completas, ruta=completas[i], raiz=raiz, url=URL, web=CONFIG["nombre"],
+                **info, **solares, t=t, i=i, idiomas=IDIOMAS, completas=completas, ruta=completas[i], raiz=raiz, url=URL, web=CONFIG["nombre"],
                 f=ficha, tambien=TAMBIEN, en_google=en_google, isla=isla, num=num, escala=escala, indice="" if URL else "index.html",
                 cuando=t["hoy"] if info["es_hoy"] else t["manana"])
             destino = SITIO / completas[i] / "index.html"
@@ -155,7 +166,7 @@ def main():
             '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
             f'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n{cuerpo}\n</urlset>\n', encoding="utf-8")
         (SITIO / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {URL}/sitemap.xml\n")
-    print(f"{len(direcciones) * len(IDIOMAS)} páginas. Predicción de AEMET del {info['elaborado']:%d/%m/%Y %H:%M}. Mejor costa: {info['mejor']['nombre']}.")
+    print(f"{sum(len(c) for c, _ in direcciones)} páginas. Predicción de AEMET del {info['elaborado']:%d/%m/%Y %H:%M}. Mejor costa: {info['mejor']['nombre']}.")
 
 
 if __name__ == "__main__":

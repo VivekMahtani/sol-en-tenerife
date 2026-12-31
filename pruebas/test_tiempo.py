@@ -1,10 +1,16 @@
+import json
+import shutil
+import subprocess
 import sys
 import unittest
-from datetime import date
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
+import pvlib
+
 import aemet
+import solar
 
 # Fragmentos con la misma estructura que los XML de AEMET.
 HORAS = """<?xml version='1.0' encoding='ISO-8859-15'?><root><elaborado>2026-12-23T17:01:10</elaborado><nombre>Güímar</nombre><prediccion>
@@ -51,6 +57,37 @@ class Pruebas(unittest.TestCase):
     def test_faltan_horas(self):
         m = {"playa": None}
         self.assertIsNone(aemet.resumen(m, {"horas": [], "playa": {}}, date(2026, 12, 24)))
+
+
+class PruebasSolares(unittest.TestCase):
+    def dia(self, codigo, mes=1):
+        inicio = datetime(2027, mes, 15, 7, tzinfo=aemet.TZ)
+        previsto, _ = solar.continua(28.1, -16.7, [(inicio + timedelta(hours=k), codigo, 20, 10) for k in range(13)])
+        return {montaje: fila for montaje, fila in zip(solar.MONTAJES, previsto)}
+
+    def test_energia_razonable(self):
+        # Un día despejado de enero en el sur de Tenerife: entre 4 y 6 kWh de continua por kWp a 30° sur.
+        despejado = self.dia(11)
+        self.assertTrue(4 < despejado[30, 180].sum() / 1000 < 6)
+        self.assertGreater(despejado[30, 180].sum(), despejado[30, 0].sum())
+        self.assertGreater(despejado[30, 90][:4].sum(), despejado[30, 270][:4].sum())
+
+    def test_mas_nubes_menos_energia(self):
+        e = [self.dia(c)[30, 180].sum() for c in (11, 12, 13, 14, 15, 16, 26)]
+        self.assertEqual(e, sorted(e, reverse=True))
+
+    def test_todos_los_cielos_tienen_transmision(self):
+        for codigo in aemet.CIELO:
+            self.assertTrue(0 < solar.transmision(codigo) <= 1)
+
+    @unittest.skipUnless(shutil.which("node"), "hace falta Node")
+    def test_inversor_igual_que_pvlib(self):
+        casos = [(dc, inv) for inv in (1, 4.2, 10) for dc in (.05, .5, 2, 4.3, 4.5, 9, 12)]
+        js = Path(__file__).parent.parent / "estatico" / "fotovoltaica.js"
+        guion = f"const {{alterna}}=require({json.dumps(str(js))});console.log(JSON.stringify({json.dumps(casos)}.map(c=>alterna(...c))))"
+        obtenido = json.loads(subprocess.run(["node", "-e", guion], capture_output=True, text=True, check=True).stdout)
+        for (dc, inv), ac in zip(casos, obtenido):
+            self.assertAlmostEqual(ac, max(0, float(pvlib.inverter.pvwatts(dc, inv / .96))), places=6)
 
 
 if __name__ == "__main__":
