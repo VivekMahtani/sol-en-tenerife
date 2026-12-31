@@ -4,6 +4,5 @@
   "verificacion_google": "google4f237f10cf01093f.html",
   "_nota": "Dirección completa de la web. Con dominio propio, cámbiala por la nueva. Si está vacía, la web pide a Google que no la indexe.",
   "en_google": ["adeje", "arona", "garachico", "granadilla-de-abona", "guia-de-isora", "la-laguna", "puerto-de-la-cruz", "san-miguel-de-abona", "santa-cruz-de-tenerife", "santiago-del-teide"],
-  "fotovoltaica_en_google": false,
   "_nota_google": "Municipios que se muestran a Google, además de la portada y la comparación. Los demás se pueden visitar, pero llevan noindex y no salen en el mapa del sitio."
 }

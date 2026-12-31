@@ -9,10 +9,8 @@
 <meta name="description" content="{% block desc %}{% endblock %}">
 {% if url and en_google %}
 <link rel="canonical" href="{{ url }}/{{ ruta }}">
-{% if completas|length > 1 %}
 {% for j, r in completas.items() %}<link rel="alternate" hreflang="{{ j }}" href="{{ url }}/{{ r }}">
 {% endfor %}<link rel="alternate" hreflang="x-default" href="{{ url }}/{{ completas.en }}">
-{% endif %}
 <meta property="og:url" content="{{ url }}/{{ ruta }}">
 {% else %}
 <meta name="robots" content="noindex">
@@ -46,7 +44,7 @@
 <header><nav class="barra">
  <a class="marca" href="{{ ir(t.prefijo) }}">{{ web }}</a>
  <span class="menu"><a href="{{ ir(t.prefijo) }}">{{ t.nav[0] }}</a><a href="{{ ir(t.prefijo + t.r_comp + '/') }}">{{ t.nav[1] }}</a></span>
- <span class="idiomas">{% for j, x in idiomas.items() %}<a href="{{ ir(completas.get(j, x.prefijo)) }}" lang="{{ j }}" hreflang="{{ j }}"{% if j == i %} aria-current="true"{% endif %} title="{{ x.lang }}">{{ j|upper }}</a>{% endfor %}</span>
+ <span class="idiomas">{% for j, x in idiomas.items() %}<a href="{{ ir(completas[j]) }}" lang="{{ j }}" hreflang="{{ j }}"{% if j == i %} aria-current="true"{% endif %} title="{{ x.lang }}">{{ j|upper }}</a>{% endfor %}</span>
 </nav></header>
 <main>
 {% block cuerpo %}{% endblock %}
