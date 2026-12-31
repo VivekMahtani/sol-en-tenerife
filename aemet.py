@@ -69,7 +69,7 @@ def leer_dias(xml):
 
 
 def leer_playa(xml):
-    """Predicción de playa: {fecha: {olas, agua, uv}}. Olas: 310 débil, 320 moderado, 330 fuerte."""
+    """Predicción de playa: {fecha: {olas, agua, uv, max}}. Olas: 310 débil, 320 moderado, 330 fuerte."""
     raiz = ET.fromstring(xml)
     salida = {}
     for dia in raiz.iter("dia"):
@@ -79,7 +79,8 @@ def leer_playa(xml):
             return int(v) if v and v.isdigit() else None
         f = dia.get("fecha")
         olas = [v for v in (dato("oleaje", "f1"), dato("oleaje", "f2")) if v]
-        salida[f"{f[:4]}-{f[4:6]}-{f[6:]}"] = {"olas": max(olas) if olas else None, "agua": dato("t_agua", "valor1"), "uv": dato("uv_max", "valor1")}
+        salida[f"{f[:4]}-{f[4:6]}-{f[6:]}"] = {"olas": max(olas) if olas else None, "agua": dato("t_agua", "valor1"), "uv": dato("uv_max", "valor1"),
+                                                    "max": dato("t_maxima", "valor1")}
     return salida
 
 
@@ -137,10 +138,13 @@ def resumen(m, datos, fecha, desde=0):
     pct = sum(CIELO[f["cielo"]][1] for f in filas) / len(filas)
     viento = sum(f["viento"] for f in filas) / len(filas)
     mar = datos["playa"].get(str(fecha), {"olas": None, "agua": None, "uv": None})
+    # En municipios con mucha pendiente la playa está más templada que el pueblo, así que manda la máxima de la playa.
+    pueblo = max(f["temp"] for f in filas)
+    costa = mar.get("max") if mar.get("max") is not None else pueblo
     r = {"sol": round(pct * len(luz), 1), "luz": len(luz), "pct": pct, "viento": round(viento),
-         "viento_max": max(f["viento"] for f in filas), "max": max(f["temp"] for f in filas),
+         "viento_max": max(f["viento"] for f in filas), "max": pueblo, "costa": costa,
          "prob": max((f["prob"] or 0) for f in filas), "mar": mar,
          "nota": pct * len(luz) - .1 * max(0, viento - 15)}
     r["plan"] = ("lluvia" if r["prob"] >= 50 else "nubes" if pct < .55 else "ventoso" if viento >= 25
-                 else "paseo" if not m["playa"] or r["max"] < 20 else "olas" if mar.get("olas") == 330 else "playa")
+                 else "paseo" if not m["playa"] or costa < 20 else "olas" if mar.get("olas") == 330 else "playa")
     return r

@@ -10,7 +10,7 @@
  <p class="dia">{{ cuando }}, {{ t.dias[fecha.weekday()] }}</p>
  <a class="ganador" href="{{ b.ir(t.prefijo + mejor.id + '/') }}">
   <span>{{ t.mejor }}</span><b>{{ mejor.nombre }}</b>{{ b.ico(mejor.icono_dia) }}
-  <span>{{ t.cifras.format(s=num(mejor.r.sol), l=mejor.r.luz, t=mejor.r.max, v=mejor.r.viento) }}</span></a>
+  <span>{{ t.cifras.format(s=num(mejor.r.sol), l=mejor.r.luz, t=mejor.r.costa, v=mejor.r.viento) }}</span></a>
 </section>
 <figure class="carta">
  <figcaption>{{ t.mapa }}<span class="leyenda" aria-hidden="true">0 <i></i> {{ mejor.r.luz }}</span></figcaption>

@@ -15,7 +15,7 @@
 </section>
 <section class="carta">
  <h2>{{ cuando }}: {{ t.plan[f.r.plan] }}</h2>
- <p class="linea">{{ t.cifras.format(s=num(f.r.sol), l=f.r.luz, t=f.r.max, v=f.r.viento) }}. {% if f.id == mejor.id %}{{ t.es_mejor }}.{% else %}<a href="{{ b.ir(t.prefijo + mejor.id + '/') }}">{{ t.ver_mejor.format(z=mejor.nombre) }}</a>{% endif %}</p>
+ <p class="linea">{{ t.cifras.format(s=num(f.r.sol), l=f.r.luz, t=f.r.max, v=f.r.viento) }}. {% if f.r.mar.get("max") %}{{ t.en_playa.format(p=f.playa[1], t=f.r.costa) }} {% endif %}{% if f.id == mejor.id %}{{ t.es_mejor }}.{% else %}<a href="{{ b.ir(t.prefijo + mejor.id + '/') }}">{{ t.ver_mejor.format(z=mejor.nombre) }}</a>{% endif %}</p>
  <ol class="horas" id="horas" tabindex="0" aria-label="{{ t.horas }}">
  {% for h in f.horas %}<li data-t="{{ h.iso }}" data-e="{{ t.cielo[h.estado] }}" data-f="{{ h.fondo }}"><span>{{ t.ahora if loop.first else t.hora_f.format(h.hora) }}</span>{{ b.ico(h.icono) }}<b>{{ h.temp }}°</b><small>{{ h.viento if h.viento is not none else '–' }} km/h</small></li>
  {% endfor %}</ol>

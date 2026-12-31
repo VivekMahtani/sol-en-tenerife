@@ -18,7 +18,7 @@ DIAS = """<root><prediccion><dia fecha="2026-12-24"><prob_precipitacion periodo=
 <temperatura><maxima>25</maxima><minima>16</minima></temperatura></dia>
 <dia fecha="2026-12-29"><prob_precipitacion>80</prob_precipitacion><estado_cielo>44</estado_cielo><viento><velocidad>10</velocidad></viento>
 <temperatura><maxima>21</maxima><minima>14</minima></temperatura></dia></prediccion></root>""".encode()
-PLAYA = b"""<playa><prediccion><dia fecha="20261224"><oleaje f1="310" f2="330"/><t_agua valor1="22"/><uv_max valor1="3"/></dia></prediccion></playa>"""
+PLAYA = b"""<playa><prediccion><dia fecha="20261224"><oleaje f1="310" f2="330"/><t_agua valor1="22"/><uv_max valor1="3"/><t_maxima valor1="21"/></dia></prediccion></playa>"""
 
 
 class Pruebas(unittest.TestCase):
@@ -33,13 +33,20 @@ class Pruebas(unittest.TestCase):
         self.assertEqual((b["cielo"], b["prob"]), (44, 80))
 
     def test_playa(self):
-        self.assertEqual(aemet.leer_playa(PLAYA), {"2026-12-24": {"olas": 330, "agua": 22, "uv": 3}})
+        self.assertEqual(aemet.leer_playa(PLAYA), {"2026-12-24": {"olas": 330, "agua": 22, "uv": 3, "max": 21}})
 
     def test_salida_y_puesta(self):
         # AEMET publica 07:55 y 18:17 para Adeje ese día.
         alba, ocaso = aemet.sol_del_dia(date(2026, 12, 24))
         self.assertLess(abs(alba.hour * 60 + alba.minute - 475), 5)
         self.assertLess(abs(ocaso.hour * 60 + ocaso.minute - 1097), 5)
+
+    def test_playa_mas_templada_que_el_pueblo(self):
+        horas = [{"t": f"2026-12-24T{h:02d}", "cielo": 11, "temp": 15, "viento": 10, "prob": 0} for h in range(24)]
+        m, playa = {"playa": ("x", "La Arena")}, {"2026-12-24": {"olas": 310, "agua": 22, "uv": 3, "max": 21}}
+        r = aemet.resumen(m, {"horas": horas, "playa": playa}, date(2026, 12, 24))
+        self.assertEqual((r["max"], r["costa"], r["plan"]), (15, 21, "playa"))
+        self.assertEqual(aemet.resumen(m, {"horas": horas, "playa": {}}, date(2026, 12, 24))["plan"], "paseo")
 
     def test_faltan_horas(self):
         m = {"playa": None}
