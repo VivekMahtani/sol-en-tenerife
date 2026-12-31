@@ -133,13 +133,18 @@ def main():
 
             raiz = "../" * completas[i].count("/") or "./"
             html = env.get_template(plantilla).render(
-                **info, t=t, i=i, idiomas=IDIOMAS, completas=completas, ruta=completas[i], raiz=raiz, url=URL, web=CONFIG["nombre"], verificacion=CONFIG["verificacion_google"],
+                **info, t=t, i=i, idiomas=IDIOMAS, completas=completas, ruta=completas[i], raiz=raiz, url=URL, web=CONFIG["nombre"],
                 f=ficha, tambien=TAMBIEN, en_google=en_google, isla=isla, num=num, escala=escala, indice="" if URL else "index.html",
                 cuando=t["hoy"] if info["es_hoy"] else t["manana"])
             destino = SITIO / completas[i] / "index.html"
             destino.parent.mkdir(parents=True, exist_ok=True)
             destino.write_text(html, encoding="utf-8")
         direcciones.append((completas, en_google))
+
+    # Archivo con el que Search Console comprueba que la web es nuestra. No hay que quitarlo.
+    verificacion = CONFIG["verificacion_google"]
+    if verificacion:
+        (SITIO / verificacion).write_text(f"google-site-verification: {verificacion}", encoding="utf-8")
 
     if URL:
         def entrada(c, i):

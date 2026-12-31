@@ -22,7 +22,7 @@ Para actualizar la previsión, abre Terminal en esta carpeta:
 - `aemet.py`: descarga la predicción de AEMET y calcula horas de sol y consejos.
 - `generar.py`: crea las páginas en `sitio/`.
 - `plantillas/` y `estatico/`: diseño.
-- `config.json`: nombre, dirección y código de verificación de Search Console. Sin dirección, la web pide a Google que no la indexe. `en_google` es la lista de municipios que se muestran a Google; el resto se puede visitar, pero no aparece en buscadores.
+- `config.json`: nombre, dirección y archivo de verificación de Search Console. Sin dirección, la web pide a Google que no la indexe. `en_google` es la lista de municipios que se muestran a Google; el resto se puede visitar, pero no aparece en buscadores.
 - `.github/workflows/publicar.yml`: actualiza y publica la web cada hora con GitHub Pages.
 
 ## Datos
