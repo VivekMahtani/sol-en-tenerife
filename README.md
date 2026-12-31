@@ -4,7 +4,7 @@ Web estática que responde dónde hace sol en Tenerife, en sus 31 municipios, en
 
 ## Verla en tu ordenador
 
-Abre `sitio/index.html` con doble clic.
+Está publicada en la dirección que aparece en `config.json`. Para abrir `sitio/index.html` con doble clic, deja antes `url` vacía y genera la web de nuevo.
 
 Para actualizar la previsión, abre Terminal en esta carpeta:
 
@@ -22,7 +22,7 @@ Para actualizar la previsión, abre Terminal en esta carpeta:
 - `aemet.py`: descarga la predicción de AEMET y calcula horas de sol y consejos.
 - `generar.py`: crea las páginas en `sitio/`.
 - `plantillas/` y `estatico/`: diseño.
-- `config.json`: nombre y dominio. Sin dominio, la web pide a Google que no la indexe. `en_google` es la lista de municipios que se muestran a Google; el resto se puede visitar, pero no aparece en buscadores.
+- `config.json`: nombre, dirección y código de verificación de Search Console. Sin dirección, la web pide a Google que no la indexe. `en_google` es la lista de municipios que se muestran a Google; el resto se puede visitar, pero no aparece en buscadores.
 - `.github/workflows/publicar.yml`: actualiza y publica la web cada hora con GitHub Pages.
 
 ## Datos

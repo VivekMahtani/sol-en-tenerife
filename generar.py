@@ -133,7 +133,7 @@ def main():
 
             raiz = "../" * completas[i].count("/") or "./"
             html = env.get_template(plantilla).render(
-                **info, t=t, i=i, idiomas=IDIOMAS, completas=completas, ruta=completas[i], raiz=raiz, url=URL, web=CONFIG["nombre"],
+                **info, t=t, i=i, idiomas=IDIOMAS, completas=completas, ruta=completas[i], raiz=raiz, url=URL, web=CONFIG["nombre"], verificacion=CONFIG["verificacion_google"],
                 f=ficha, tambien=TAMBIEN, en_google=en_google, isla=isla, num=num, escala=escala, indice="" if URL else "index.html",
                 cuando=t["hoy"] if info["es_hoy"] else t["manana"])
             destino = SITIO / completas[i] / "index.html"
