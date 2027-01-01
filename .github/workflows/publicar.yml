@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.publicacion.outputs.page_url }}
+      url: ${{ steps.reintento.outputs.page_url || steps.publicacion.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -29,4 +29,11 @@ jobs:
         with:
           path: sitio
       - id: publicacion
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      # A veces GitHub aún no encuentra el archivo recién subido: esperar y repetir.
+      - if: steps.publicacion.outcome == 'failure'
+        run: sleep 60
+      - id: reintento
+        if: steps.publicacion.outcome == 'failure'
         uses: actions/deploy-pages@v4
