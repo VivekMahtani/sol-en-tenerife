@@ -52,8 +52,12 @@
 <footer>
  <p id="act" data-iso="{{ iso }}" data-vieja="{{ t.vieja }}">{{ t.act.format(f=elaborado.strftime('%d/%m/%Y'), h=elaborado.strftime('%H:%M')) }}</p>
  <p>{{ t.pie }} <a href="{{ ir(t.prefijo + t.r_datos + '/') }}">{{ t.d_titulo }}</a></p>
-</footer>
+{% if contador %} <p>{{ t.contador }} <a href="https://www.goatcounter.com/">GoatCounter</a>.</p>
+{% endif %}</footer>
 <script>{const a=document.getElementById('act');if(Date.now()-new Date(a.dataset.iso)>216e5){const p=document.createElement('p');p.className='vieja';p.textContent=a.dataset.vieja;document.querySelector('main').prepend(p)}}</script>
 {% block guion %}{% endblock %}
+{% if contador %}
+<script data-goatcounter="https://{{ contador }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+{% endif %}
 </body>
 </html>
