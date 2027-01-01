@@ -1,7 +1,7 @@
 """Textos de la web en los tres idiomas."""
 IDIOMAS = {
  "es": {
-  "prefijo": "", "lang": "Español", "r_comp": "norte-o-sur", "r_datos": "datos",
+  "prefijo": "", "lang": "Español", "saltar": "Saltar al contenido", "menu": "Principal", "maxima": "Máxima", "minima": "Mínima", "mapa_lista": "Los mismos datos están en la lista de municipios.", "r_comp": "norte-o-sur", "r_datos": "datos",
   "titulo": "¿Dónde hace sol hoy en Tenerife? El tiempo por municipios", "h1": "¿Dónde hace sol en Tenerife?",
   "desc": "Mira dónde hace sol hoy en Tenerife antes de coger la toalla. Horas de sol, viento, temperatura y mar en los 31 municipios, con datos de AEMET.",
   "dias": ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"], "corto": ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"],
@@ -30,7 +30,7 @@ IDIOMAS = {
   "cielo": {"despejado": "Despejado", "poco": "Poco nuboso", "intervalos": "Intervalos nubosos", "nuboso": "Nuboso", "muy": "Muy nuboso", "cubierto": "Cubierto", "altas": "Nubes altas", "lluvia": "Lluvia", "nieve": "Nieve", "tormenta": "Tormenta", "niebla": "Niebla", "bruma": "Bruma", "calima": "Calima"},
  },
  "en": {
-  "prefijo": "en/", "lang": "English", "r_comp": "north-or-south", "r_datos": "data",
+  "prefijo": "en/", "lang": "English", "saltar": "Skip to content", "menu": "Main", "maxima": "High", "minima": "Low", "mapa_lista": "The same figures are in the list of municipalities.", "r_comp": "north-or-south", "r_datos": "data",
   "titulo": "Where is it sunny in Tenerife today? Weather by town", "h1": "Where is it sunny in Tenerife?",
   "desc": "See where it is sunny in Tenerife today before you pack the towel. Hours of sun, wind, temperature and sea for all 31 municipalities, with AEMET data.",
   "dias": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "corto": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
@@ -59,7 +59,7 @@ IDIOMAS = {
   "cielo": {"despejado": "Clear", "poco": "Mostly clear", "intervalos": "Partly cloudy", "nuboso": "Cloudy", "muy": "Mostly cloudy", "cubierto": "Overcast", "altas": "High cloud", "lluvia": "Rain", "nieve": "Snow", "tormenta": "Thunderstorm", "niebla": "Fog", "bruma": "Mist", "calima": "Saharan dust"},
  },
  "de": {
-  "prefijo": "de/", "lang": "Deutsch", "r_comp": "norden-oder-sueden", "r_datos": "daten",
+  "prefijo": "de/", "lang": "Deutsch", "saltar": "Zum Inhalt springen", "menu": "Hauptmenü", "maxima": "Höchstwert", "minima": "Tiefstwert", "mapa_lista": "Dieselben Werte stehen in der Liste der Gemeinden.", "r_comp": "norden-oder-sueden", "r_datos": "daten",
   "titulo": "Wo scheint heute die Sonne auf Teneriffa? Wetter nach Orten", "h1": "Wo scheint die Sonne auf Teneriffa?",
   "desc": "Erst schauen, dann das Handtuch einpacken: Sonnenstunden, Wind, Temperatur und Meer heute in allen 31 Gemeinden Teneriffas, mit Daten von AEMET.",
   "dias": ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"], "corto": ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"],

@@ -41,12 +41,13 @@
 <symbol id="nieve" viewBox="0 0 32 32"><use href="#n" transform="translate(0 -4)" fill="#fff"/><g fill="#fff"><circle cx="10" cy="26" r="1.700"/><circle cx="16" cy="28" r="1.700"/><circle cx="22" cy="26" r="1.700"/></g></symbol>
 <symbol id="niebla" viewBox="0 0 32 32"><path d="M6 10h15M4 16h24M8 22h18" stroke="#fff" stroke-width="2.800" stroke-linecap="round"/></symbol>
 </defs></svg>
-<header><nav class="barra">
+<a class="salto" href="#contenido">{{ t.saltar }}</a>
+<header><nav class="barra" aria-label="{{ t.menu }}">
  <a class="marca" href="{{ ir(t.prefijo) }}">{{ web }}</a>
- <span class="menu"><a href="{{ ir(t.prefijo) }}">{{ t.nav[0] }}</a><a href="{{ ir(t.prefijo + t.r_comp + '/') }}">{{ t.nav[1] }}</a></span>
- <span class="idiomas">{% for j, x in idiomas.items() %}<a href="{{ ir(completas[j]) }}" lang="{{ j }}" hreflang="{{ j }}"{% if j == i %} aria-current="true"{% endif %} title="{{ x.lang }}">{{ j|upper }}</a>{% endfor %}</span>
+ <span class="menu"><a href="{{ ir(t.prefijo) }}"{% if ruta == t.prefijo %} aria-current="page"{% endif %}>{{ t.nav[0] }}</a><a href="{{ ir(t.prefijo + t.r_comp + '/') }}"{% if ruta == t.prefijo + t.r_comp + '/' %} aria-current="page"{% endif %}>{{ t.nav[1] }}</a></span>
+ <span class="idiomas">{% for j, x in idiomas.items() %}<a href="{{ ir(completas[j]) }}" lang="{{ j }}" hreflang="{{ j }}"{% if j == i %} aria-current="true"{% endif %} ><span aria-hidden="true">{{ j|upper }}</span><span class="oculto">{{ x.lang }} ({{ j|upper }})</span></a>{% endfor %}</span>
 </nav></header>
-<main>
+<main id="contenido" tabindex="-1">
 {% block cuerpo %}{% endblock %}
 </main>
 <footer>

@@ -10,20 +10,20 @@
  <h1>{{ f.nombre }}</h1>
  <p class="grados" id="grados">{{ h0.temp }}°</p>
  <p class="estado" id="estado">{{ t.cielo[h0.estado] }}</p>
- <p>↑ {{ f.hoy.max }}° ↓ {{ f.hoy.min }}° · {{ cuando }}</p>
+ <p><span aria-hidden="true">↑</span><span class="oculto">{{ t.maxima }}</span> {{ f.hoy.max }}° <span aria-hidden="true">↓</span><span class="oculto">{{ t.minima }}</span> {{ f.hoy.min }}° · {{ cuando }}</p>
  <p class="peq" id="previsto" data-f="{{ t.previsto }}">{{ t.previsto.format(h=h0.hora) }}</p>
 </section>
 <section class="carta">
  <h2>{{ cuando }}: {{ t.plan[f.r.plan] }}</h2>
  <p class="linea">{{ t.cifras.format(s=num(f.r.sol), l=f.r.luz, t=f.r.max, v=f.r.viento) }}. {% if f.r.mar.get("max") %}{{ t.en_playa.format(p=f.playa[1], t=f.r.costa) }} {% endif %}{% if f.id == mejor.id %}{{ t.es_mejor }}.{% else %}<a href="{{ b.ir(t.prefijo + mejor.id + '/') }}">{{ t.ver_mejor.format(z=mejor.nombre) }}</a>{% endif %}</p>
- <ol class="horas" id="horas" tabindex="0" aria-label="{{ t.horas }}">
- {% for h in f.horas %}<li data-t="{{ h.iso }}" data-e="{{ t.cielo[h.estado] }}" data-f="{{ h.fondo }}"><span>{{ t.ahora if loop.first else t.hora_f.format(h.hora) }}</span>{{ b.ico(h.icono) }}<b>{{ h.temp }}°</b><small>{{ h.viento if h.viento is not none else '–' }} km/h</small></li>
+ <ol class="horas" id="horas" role="list" tabindex="0" aria-label="{{ t.horas }}">
+ {% for h in f.horas %}<li data-t="{{ h.iso }}" data-e="{{ t.cielo[h.estado] }}" data-f="{{ h.fondo }}"><span>{{ t.ahora if loop.first else t.hora_f.format(h.hora) }}</span>{{ b.ico(h.icono) }}<span class="oculto">{{ t.cielo[h.estado] }}</span><b>{{ h.temp }}°</b><small>{{ h.viento if h.viento is not none else '–' }} km/h</small></li>
  {% endfor %}</ol>
 </section>
 <div class="rejilla">
 <section class="carta semana">
  <h2>{{ t.semana }}</h2>
- <ol>{% for d in f.dias %}<li><b>{{ t.hoy if d.f == ahora.date() else t.corto[d.f.weekday()]|capitalize }}</b><span class="cielo">{{ b.ico(d.icono) }}{% if d.prob and d.prob >= 20 %}<small>{{ d.prob }} %</small>{% endif %}</span><span class="min">{{ d.min }}°</span><span class="via" title="{{ t.cielo[d.estado] }}"><i style="left:{{ d.izq }}%;width:{{ d.ancho }}%;background:linear-gradient(90deg,{{ escala(d.min) }},{{ escala(d.max) }})"></i></span><span>{{ d.max }}°</span></li>
+ <ol role="list">{% for d in f.dias %}<li><b>{{ t.hoy if d.f == ahora.date() else t.corto[d.f.weekday()]|capitalize }}</b><span class="cielo">{{ b.ico(d.icono) }}<span class="oculto">{{ t.cielo[d.estado] }}</span>{% if d.prob and d.prob >= 20 %}<small><span class="oculto">{{ t.lluvia }}: </span>{{ d.prob }} %</small>{% endif %}</span><span class="min"><span class="oculto">{{ t.minima }} </span>{{ d.min }}°</span><span class="via" title="{{ t.cielo[d.estado] }}"><i style="left:{{ d.izq }}%;width:{{ d.ancho }}%;background:linear-gradient(90deg,{{ escala(d.min) }},{{ escala(d.max) }})"></i></span><span><span class="oculto">{{ t.maxima }} </span>{{ d.max }}°</span></li>
  {% endfor %}</ol>
 </section>
 <section class="carta mod"><h2>{{ t.sol }}</h2><p class="cifra">{{ num(f.r.sol) }} h</p><p>{{ t.sol_de.format(l=f.r.luz) }}</p><p class="nota">{{ t.sol_nota }}</p></section>
@@ -32,11 +32,11 @@
 <section class="carta mod"><h2>{{ t.alba }}</h2><p class="cifra">{{ alba.strftime('%H:%M') }}</p><svg class="arco" viewBox="0 0 160 46" aria-hidden="true"><path d="M4 44C40 44 46 6 80 6s40 38 76 38" fill="none" stroke="#fff9" stroke-width="3"/><path d="M0 34h160" stroke="#fff6"/><circle cx="80" cy="6" r="5" fill="#ffd23f"/></svg><p class="nota">{{ t.ocaso }}: {{ ocaso.strftime('%H:%M') }}</p></section>
 {% if f.r.mar.olas %}<section class="carta mod"><h2>{{ t.mar }}</h2><p class="cifra media">{{ t.olas[f.r.mar.olas] }}</p>{% if f.r.mar.agua %}<p class="nota">{{ t.mar_nota.format(a=f.r.mar.agua, p=f.playa[1]) }}</p>{% endif %}</section>{% endif %}
 {% if f.r.mar.uv is not none %}{% set u = f.r.mar.uv %}<section class="carta mod"><h2>{{ t.uv }}</h2><p class="cifra">{{ u }}</p><p>{{ t.uv_n[0 if u < 3 else 1 if u < 6 else 2 if u < 8 else 3 if u < 11 else 4] }}</p><span class="uv"><i style="left:{{ [u / 11 * 100, 97]|min }}%"></i></span></section>{% endif %}
-<section class="carta sobre"><h2>{{ t.sobre.format(z=f.nombre) }}</h2><p>{{ f.texto[i] }}</p></section>
+<section class="carta sobre"><h2>{{ t.sobre.format(z=f.nombre) }}</h2><p>{% if i == "es" %}{{ f.texto[i] }}{% else %}{{ f.texto[i]|e|replace("panza de burro", '<span lang="es">panza de burro</span>'|safe)|replace("guachinches", '<span lang="es">guachinches</span>'|safe)|replace("Guachinches", '<span lang="es">Guachinches</span>'|safe) }}{% endif %}</p></section>
 </div>
 <section>
  <h2>{{ t.cerca }}</h2>
- <ul class="lugares">
+ <ul class="lugares" role="list">
  {% for g in (fichas.values()|list|sort(attribute="id")) if g.id in f.cerca %}<li><a class="{{ g.tono }}" href="{{ b.ir(t.prefijo + g.id + '/') }}"><b>{{ g.nombre }}</b><strong>{{ g.r.max }}°</strong><span>{{ t.plan[g.r.plan] }}</span><span class="der">{{ t.sol_h.format(num(g.r.sol)) }} · {{ g.r.viento }} km/h</span></a></li>{% endfor %}
  </ul>
 </section>

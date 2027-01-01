@@ -39,3 +39,12 @@ La predicción por municipios y por playas sale de los ficheros XML públicos de
 - GitHub detiene las tareas programadas de un repositorio público tras 60 días sin cambios. Hay que hacer algún cambio antes o reactivar la tarea.
 
 La costa del mapa procede de Natural Earth (dominio público). Las letras Figtree tienen licencia SIL OFL.
+
+## Accesibilidad
+
+El objetivo es cumplir las WCAG 2.2, nivel AA. Al cambiar algo:
+
+- El texto normal necesita un contraste de 4,5:1 en todo el degradado del fondo, también en su parte más clara.
+- Lo que solo se ve en un icono o un color tiene que estar también en texto (clase `oculto` para lectores de pantalla).
+- Todo debe poder usarse con el teclado, con el foco visible, y los botones deben medir al menos 24 × 24 píxeles.
+- Comprueba las páginas con [axe](https://github.com/dequelabs/axe-core) y a 320 píxeles de ancho.

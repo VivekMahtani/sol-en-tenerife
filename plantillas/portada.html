@@ -13,19 +13,19 @@
   <span>{{ t.cifras.format(s=num(mejor.r.sol), l=mejor.r.luz, t=mejor.r.costa, v=mejor.r.viento) }}</span></a>
 </section>
 <figure class="carta">
- <figcaption>{{ t.mapa }}<span class="leyenda" aria-hidden="true">0 <i></i> {{ mejor.r.luz }}</span></figcaption>
- <svg viewBox="0 0 610 500" role="img" aria-label="{{ t.mapa }}"><path class="isla" d="{{ isla }}"/>
- {% for f in orden|reverse %}<a href="{{ b.ir(t.prefijo + f.id + '/') }}"><title>{{ f.nombre }}: {{ t.sol_h.format(num(f.r.sol)) }}</title><circle cx="{{ f.x }}" cy="{{ f.y }}" r="11" style="fill:color-mix(in srgb,#ffd23f {{ (f.r.pct * 100)|round|int }}%,#8fa3b5)"/></a>
+ <figcaption>{{ t.mapa }}<span class="oculto">. {{ t.mapa_lista }}</span><span class="leyenda" aria-hidden="true">0 <i></i> {{ mejor.r.luz }}</span></figcaption>
+ <svg viewBox="0 0 610 500" aria-hidden="true"><path class="isla" d="{{ isla }}"/>
+ {% for f in orden|reverse %}<a tabindex="-1" href="{{ b.ir(t.prefijo + f.id + '/') }}"><title>{{ f.nombre }}: {{ t.sol_h.format(num(f.r.sol)) }}</title><circle cx="{{ f.x }}" cy="{{ f.y }}" r="11" style="fill:color-mix(in srgb,#ffd23f {{ (f.r.pct * 100)|round|int }}%,#8fa3b5)"/></a>
  {% endfor %}{% for id, dx, dy, a in (("adeje", -18, 6, "end"), ("puerto-de-la-cruz", 10, -22, "end"), ("garachico", 0, -22, "middle"), ("santa-cruz-de-tenerife", 0, 36, "middle"), ("candelaria", 18, 7, "start"), ("granadilla-de-abona", 18, 7, "start")) %}<text x="{{ fichas[id].x + dx }}" y="{{ fichas[id].y + dy }}" text-anchor="{{ a }}">{{ fichas[id].nombre.replace(" de Tenerife", "").replace(" de Abona", "") }}</text>{% endfor %}</svg>
 </figure>
 </div>
 <section>
- <div class="titular"><h2>{{ t.todos }}</h2><input id="buscar" type="search" placeholder="{{ t.buscar }}" aria-label="{{ t.buscar }}"></div>
+ <div class="titular"><h2>{{ t.todos }}</h2><label class="buscar">{{ t.buscar }}<input id="buscar" type="search" autocomplete="off"></label></div>
  <p>{{ t.orden }}</p>
- <ul class="lugares" id="lugares">
+ <ul class="lugares" id="lugares" role="list">
  {% for f in orden %}<li data-n="{{ (f.nombre ~ " " ~ tambien.get(f.id, ""))|lower }}"><a class="{{ f.tono }}" href="{{ b.ir(t.prefijo + f.id + '/') }}"><b>{{ f.nombre }}</b><strong>{{ f.r.max }}°</strong><span>{{ t.plan[f.r.plan] }}</span><span class="der">{{ t.sol_h.format(num(f.r.sol)) }} · {{ f.r.viento }} km/h</span></a></li>
  {% endfor %}</ul>
- <p id="nada" hidden>{{ t.nada }}</p>
+ <p id="nada" role="status" data-nada="{{ t.nada }}"></p>
 </section>
 {% endblock %}
-{% block guion %}<script>{const q=document.getElementById('buscar'),l=[...document.querySelectorAll('#lugares li')],s=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');q.addEventListener('input',()=>{const v=s(q.value.trim());let n=0;for(const e of l){e.hidden=!s(e.dataset.n).includes(v);n+=!e.hidden}document.getElementById('nada').hidden=n>0})}</script>{% endblock %}
+{% block guion %}<script>{const q=document.getElementById('buscar'),l=[...document.querySelectorAll('#lugares li')],s=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');q.addEventListener('input',()=>{const v=s(q.value.trim());let n=0;for(const e of l){e.hidden=!s(e.dataset.n).includes(v);n+=!e.hidden}const a=document.getElementById('nada');a.textContent=n?'':a.dataset.nada})}</script>{% endblock %}
