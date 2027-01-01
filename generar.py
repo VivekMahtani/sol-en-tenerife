@@ -27,6 +27,11 @@ ICONO = {"despejado": "sol", "poco": "sol", "altas": "solnube", "intervalos": "s
 FONDO = {"sol": "f-sol", "solnube": "f-claros", "nube": "f-nubes", "lluvia": "f-lluvia", "nieve": "f-lluvia", "tormenta": "f-lluvia", "niebla": "f-nubes"}
 
 
+def por_sol(f):
+    """Orden de las listas: las horas de sol tal como se muestran y, si empatan, menos viento."""
+    return -round(f["r"]["sol"], 1), f["r"]["viento"]
+
+
 def aspecto(codigo, noche=False):
     estado = aemet.CIELO.get(codigo, ("intervalos", 0))[0]
     icono = ICONO[estado]
@@ -86,9 +91,9 @@ def preparar(datos):
         vecinos = sorted(fichas.values(), key=lambda g: (g["x"] - f["x"]) ** 2 + (g["y"] - f["y"]) ** 2)
         f["cerca"] = [g["id"] for g in vecinos[1:5]]
 
-    orden = sorted(fichas.values(), key=lambda f: -f["r"]["nota"])
-    # Para la mejor costa: con playa de referencia, sin oleaje fuerte y a 20 grados o más, si la hay.
-    costa = [f for f in orden if f["playa"]]
+    orden = sorted(fichas.values(), key=por_sol)
+    # La mejor costa sí tiene en cuenta el viento (nota): con playa de referencia, sin oleaje fuerte y a 20 grados o más, si la hay.
+    costa = sorted((f for f in orden if f["playa"]), key=lambda f: -f["r"]["nota"])
     mejor = next((f for f in costa if f["r"]["plan"] == "playa"), costa[0])
     lados = {}
     for lado in ("norte", "sur"):

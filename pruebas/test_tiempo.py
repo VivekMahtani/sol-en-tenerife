@@ -48,6 +48,13 @@ class Pruebas(unittest.TestCase):
         self.assertEqual((r["max"], r["costa"], r["plan"]), (15, 21, "playa"))
         self.assertEqual(aemet.resumen(m, {"horas": horas, "playa": {}}, date(2026, 12, 24))["plan"], "paseo")
 
+    def test_lista_por_horas_de_sol(self):
+        from generar import por_sol
+        f = lambda n, sol, viento: {"n": n, "r": {"sol": sol, "viento": viento}}
+        # Más sol va antes aunque sople; con las mismas horas a la vista, gana el menos ventoso.
+        lista = [f("Arona", 8.6, 16), f("Arico", 9.7, 28), f("A", 9.04, 20), f("B", 8.96, 8)]
+        self.assertEqual([x["n"] for x in sorted(lista, key=por_sol)], ["Arico", "B", "A", "Arona"])
+
     def test_faltan_horas(self):
         m = {"playa": None}
         self.assertIsNone(aemet.resumen(m, {"horas": [], "playa": {}}, date(2026, 12, 24)))
